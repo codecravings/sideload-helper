@@ -118,3 +118,8 @@ APP_NAME=$APP_NAME
 ILOADER=$ILOADER
 DEST_DIR=$DEST_DIR
 EOF
+
+CLIP=""
+if   command -v wl-copy >/dev/null; then printf '%s' "$DEST" | wl-copy;                       CLIP="\n📋 IPA path copied to clipboard."
+elif command -v xclip   >/dev/null; then printf '%s' "$DEST" | xclip -selection clipboard;    CLIP="\n📋 IPA path copied to clipboard."
+fi
