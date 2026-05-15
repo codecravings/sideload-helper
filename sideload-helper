@@ -58,3 +58,8 @@ IFS='|' read -r NEW_APP NEW_IPA NEW_SSH <<< "$FORM"
 [ -z "$APP_NAME"    ] && err "App name is required."
 [ -z "$VM_IPA_PATH" ] && err "Remote IPA path is required."
 [ -z "$SSH_SPEC"    ] && err "SSH spec is required (user@host[:port])."
+
+VM_USER="${SSH_SPEC%@*}"
+rest="${SSH_SPEC#*@}"
+VM_HOST="${rest%%:*}"
+if [[ "$rest" == *:* ]]; then VM_PORT="${rest##*:}"; else VM_PORT=22; fi
