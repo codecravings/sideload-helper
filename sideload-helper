@@ -39,3 +39,22 @@ find_iloader() {
 }
 ILOADER="$(find_iloader)"
 [ -n "$ILOADER" ] && [ -x "$ILOADER" ] || err "<b>iloader</b> not found.\n\nDownload from https://github.com/nab138/iloader/releases and place at <tt>~/Apps/iloader.AppImage</tt> or anywhere in <tt>\$PATH</tt> as <tt>iloader</tt>."
+
+DEFAULT_SSH=""
+[ -n "$VM_USER" ] && DEFAULT_SSH="$VM_USER@$VM_HOST:$VM_PORT"
+
+FORM=$(zenity --forms --title="$TITLE" --width=520 \
+    --text="What to sideload" \
+    --add-entry="App name" \
+    --add-entry="Remote IPA path" \
+    --add-entry="SSH spec (user@host[:port])" \
+    --separator="|") || exit 0
+
+IFS='|' read -r NEW_APP NEW_IPA NEW_SSH <<< "$FORM"
+[ -n "$NEW_APP" ] && APP_NAME="$NEW_APP"
+[ -n "$NEW_IPA" ] && VM_IPA_PATH="$NEW_IPA"
+[ -n "$NEW_SSH" ] && SSH_SPEC="$NEW_SSH" || SSH_SPEC="$DEFAULT_SSH"
+
+[ -z "$APP_NAME"    ] && err "App name is required."
+[ -z "$VM_IPA_PATH" ] && err "Remote IPA path is required."
+[ -z "$SSH_SPEC"    ] && err "SSH spec is required (user@host[:port])."
