@@ -123,3 +123,11 @@ CLIP=""
 if   command -v wl-copy >/dev/null; then printf '%s' "$DEST" | wl-copy;                       CLIP="\n📋 IPA path copied to clipboard."
 elif command -v xclip   >/dev/null; then printf '%s' "$DEST" | xclip -selection clipboard;    CLIP="\n📋 IPA path copied to clipboard."
 fi
+
+SIZE="$(du -h "$DEST" | cut -f1)"
+zenity --question --title="$TITLE" --width=560 \
+    --text="<b>Ready to sideload $APP_NAME</b>\n\n<tt>IPA   :</tt> $DEST  ($SIZE)\n<tt>Device:</tt> $DEV ($MODEL, iOS $IOS)\n<tt>UDID  :</tt> $UDID${CLIP}\n\nLaunch iloader? In iloader: <b>Import IPA</b> → paste the path." \
+    --ok-label="Launch iloader" --cancel-label="Done" || exit 0
+
+nohup "$ILOADER" >/tmp/iloader.log 2>&1 &
+disown
