@@ -100,3 +100,6 @@ RC=$?
 exec 3>&-
 rm -f "$FIFO"
 [ $RC -eq 0 ] && [ -s "$DEST" ] || err "SCP failed (rc=$RC)\n\nSource: <tt>$VM_USER@$VM_HOST:$VM_IPA_PATH</tt>"
+
+UDID="$(idevice_id -l | head -n1)"
+[ -n "$UDID" ] || err "No iDevice detected.\n\n• Plug in the cable\n• Unlock the phone\n• Tap <b>Trust</b> on the phone if prompted"
