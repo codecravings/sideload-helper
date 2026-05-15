@@ -28,3 +28,14 @@ command -v zenity >/dev/null || { echo "zenity is required for dialogs. Install 
 command -v idevice_id >/dev/null || err "<b>libimobiledevice</b> not found.\n\nInstall via your package manager (Arch: <tt>libimobiledevice</tt>, Debian: <tt>libimobiledevice-utils</tt>, Fedora: <tt>libimobiledevice</tt>)."
 
 command -v usbmuxd >/dev/null || err "<b>usbmuxd</b> not found.\n\nInstall it via your package manager. The udev rule auto-starts it when an Apple device is plugged in — if you just installed it, unplug and replug the iPhone."
+
+find_iloader() {
+    [ -n "$ILOADER" ] && [ -x "$ILOADER" ] && { echo "$ILOADER"; return; }
+    command -v iloader 2>/dev/null && return
+    for p in "$HOME/Apps/iloader.AppImage" "$HOME/Applications/iloader.AppImage" \
+             "/opt/iloader/iloader.AppImage" "$HOME/.local/bin/iloader"; do
+        [ -x "$p" ] && { echo "$p"; return; }
+    done
+}
+ILOADER="$(find_iloader)"
+[ -n "$ILOADER" ] && [ -x "$ILOADER" ] || err "<b>iloader</b> not found.\n\nDownload from https://github.com/nab138/iloader/releases and place at <tt>~/Apps/iloader.AppImage</tt> or anywhere in <tt>\$PATH</tt> as <tt>iloader</tt>."
