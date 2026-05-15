@@ -63,3 +63,14 @@ VM_USER="${SSH_SPEC%@*}"
 rest="${SSH_SPEC#*@}"
 VM_HOST="${rest%%:*}"
 if [[ "$rest" == *:* ]]; then VM_PORT="${rest##*:}"; else VM_PORT=22; fi
+
+ensure_ssh_key_auth() {
+    if ssh -p "$VM_PORT" -o BatchMode=yes -o ConnectTimeout=3 \
+        "$VM_USER@$VM_HOST" 'true' 2>/dev/null; then
+        return 0
+    fi
+    zenity --question --title="$TITLE" --width=460 \
+        --text="SSH key auth to <b>$VM_USER@$VM_HOST:$VM_PORT</b> isn't set up yet.\n\nA terminal will open and ask for the password <b>once</b>. Continue?" \
+        || exit 1
+}
+ensure_ssh_key_auth
