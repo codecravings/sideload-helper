@@ -74,5 +74,18 @@ ensure_ssh_key_auth() {
         || exit 1
     local key="${HOME}/.ssh/id_ed25519"
     [ -f "$key" ] || ssh-keygen -t ed25519 -N "" -f "$key" -q
+
+    local term=""
+    for t in kgx konsole gnome-terminal alacritty kitty foot xterm; do
+        command -v "$t" >/dev/null && { term="$t"; break; }
+    done
+    [ -z "$term" ] && err "No terminal emulator found.\n\nRun manually:\n<tt>ssh-copy-id -p $VM_PORT $VM_USER@$VM_HOST</tt>"
+    case "$term" in
+        konsole)        "$term" -e bash -c "ssh-copy-id -p $VM_PORT $VM_USER@$VM_HOST; read -rp 'Press Enter to close…'" ;;
+        gnome-terminal) "$term" -- bash -c "ssh-copy-id -p $VM_PORT $VM_USER@$VM_HOST; read -rp 'Press Enter to close…'" ;;
+        *)              "$term" -e "bash -c 'ssh-copy-id -p $VM_PORT $VM_USER@$VM_HOST; read -rp \"Press Enter to close…\"'" ;;
+    esac
+    ssh -p "$VM_PORT" -o BatchMode=yes -o ConnectTimeout=3 "$VM_USER@$VM_HOST" 'true' 2>/dev/null \
+        || err "Key auth still failing. Try <tt>ssh-copy-id -p $VM_PORT $VM_USER@$VM_HOST</tt> manually."
 }
 ensure_ssh_key_auth
