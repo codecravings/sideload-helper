@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# sideload-helper — pull an IPA from a remote machine (macOS VM, build server, …)
+# and hand it to iloader for sideloading to an iPhone.
+#
+# Heavy lifting:
+#   • iloader        https://github.com/nab138/iloader
+#   • libimobiledevice + usbmuxd
+
+set -uo pipefail
