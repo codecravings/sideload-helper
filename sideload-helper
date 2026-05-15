@@ -103,3 +103,7 @@ rm -f "$FIFO"
 
 UDID="$(idevice_id -l | head -n1)"
 [ -n "$UDID" ] || err "No iDevice detected.\n\n• Plug in the cable\n• Unlock the phone\n• Tap <b>Trust</b> on the phone if prompted"
+
+DEV="$(ideviceinfo -k DeviceName     -u "$UDID" 2>/dev/null || echo unknown)"
+MODEL="$(ideviceinfo -k ProductType  -u "$UDID" 2>/dev/null || echo "")"
+IOS="$(ideviceinfo -k ProductVersion -u "$UDID" 2>/dev/null || echo "")"
