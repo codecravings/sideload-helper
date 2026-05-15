@@ -89,3 +89,14 @@ ensure_ssh_key_auth() {
         || err "Key auth still failing. Try <tt>ssh-copy-id -p $VM_PORT $VM_USER@$VM_HOST</tt> manually."
 }
 ensure_ssh_key_auth
+
+DEST="$DEST_DIR/${APP_NAME}-unsigned.ipa"
+FIFO=$(mktemp -u); mkfifo "$FIFO"
+zenity --progress --pulsate --auto-close --no-cancel --width=440 \
+    --title="$TITLE" --text="Downloading <b>$APP_NAME</b> IPA from $VM_HOST…" < "$FIFO" &
+exec 3>"$FIFO"
+scp -q -P "$VM_PORT" "$VM_USER@$VM_HOST:$VM_IPA_PATH" "$DEST"
+RC=$?
+exec 3>&-
+rm -f "$FIFO"
+[ $RC -eq 0 ] && [ -s "$DEST" ] || err "SCP failed (rc=$RC)\n\nSource: <tt>$VM_USER@$VM_HOST:$VM_IPA_PATH</tt>"
