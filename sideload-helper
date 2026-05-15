@@ -11,3 +11,6 @@ set -uo pipefail
 TITLE="Sideload Helper"
 err()  { zenity --error --title="$TITLE" --width=440 --text="$1" 2>/dev/null; exit 1; }
 info() { zenity --info  --title="$TITLE" --width=440 --text="$1" 2>/dev/null; }
+
+CONFIG="${XDG_CONFIG_HOME:-$HOME/.config}/sideload-helper.conf"
+[ -f "$CONFIG" ] && source "$CONFIG"
