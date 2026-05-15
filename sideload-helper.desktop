@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Sideload Helper
+GenericName=iOS Sideload Helper
+Comment=Pull an IPA from a remote machine and launch iloader
+Exec=__INSTALL_PREFIX__/bin/sideload-helper
+Icon=phone
+Terminal=false
+Categories=Development;Utility;
+StartupNotify=true
