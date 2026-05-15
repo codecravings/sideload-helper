@@ -107,3 +107,14 @@ UDID="$(idevice_id -l | head -n1)"
 DEV="$(ideviceinfo -k DeviceName     -u "$UDID" 2>/dev/null || echo unknown)"
 MODEL="$(ideviceinfo -k ProductType  -u "$UDID" 2>/dev/null || echo "")"
 IOS="$(ideviceinfo -k ProductVersion -u "$UDID" 2>/dev/null || echo "")"
+
+mkdir -p "$(dirname "$CONFIG")"
+cat > "$CONFIG" <<EOF
+VM_USER=$VM_USER
+VM_HOST=$VM_HOST
+VM_PORT=$VM_PORT
+VM_IPA_PATH=$VM_IPA_PATH
+APP_NAME=$APP_NAME
+ILOADER=$ILOADER
+DEST_DIR=$DEST_DIR
+EOF
