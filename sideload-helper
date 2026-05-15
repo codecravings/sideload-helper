@@ -72,5 +72,7 @@ ensure_ssh_key_auth() {
     zenity --question --title="$TITLE" --width=460 \
         --text="SSH key auth to <b>$VM_USER@$VM_HOST:$VM_PORT</b> isn't set up yet.\n\nA terminal will open and ask for the password <b>once</b>. Continue?" \
         || exit 1
+    local key="${HOME}/.ssh/id_ed25519"
+    [ -f "$key" ] || ssh-keygen -t ed25519 -N "" -f "$key" -q
 }
 ensure_ssh_key_auth
