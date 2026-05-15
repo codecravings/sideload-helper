@@ -14,3 +14,11 @@ info() { zenity --info  --title="$TITLE" --width=440 --text="$1" 2>/dev/null; }
 
 CONFIG="${XDG_CONFIG_HOME:-$HOME/.config}/sideload-helper.conf"
 [ -f "$CONFIG" ] && source "$CONFIG"
+
+VM_USER="${VM_USER-}"
+VM_HOST="${VM_HOST-}"
+VM_PORT="${VM_PORT:-22}"
+VM_IPA_PATH="${VM_IPA_PATH-}"
+APP_NAME="${APP_NAME-}"
+ILOADER="${ILOADER-}"
+DEST_DIR="${DEST_DIR:-$HOME}"
