@@ -26,3 +26,5 @@ DEST_DIR="${DEST_DIR:-$HOME}"
 command -v zenity >/dev/null || { echo "zenity is required for dialogs. Install it via your package manager." >&2; exit 1; }
 
 command -v idevice_id >/dev/null || err "<b>libimobiledevice</b> not found.\n\nInstall via your package manager (Arch: <tt>libimobiledevice</tt>, Debian: <tt>libimobiledevice-utils</tt>, Fedora: <tt>libimobiledevice</tt>)."
+
+command -v usbmuxd >/dev/null || err "<b>usbmuxd</b> not found.\n\nInstall it via your package manager. The udev rule auto-starts it when an Apple device is plugged in — if you just installed it, unplug and replug the iPhone."
